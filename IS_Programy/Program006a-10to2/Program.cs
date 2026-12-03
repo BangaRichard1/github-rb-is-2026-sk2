@@ -1,4 +1,6 @@
-﻿Console.Clear();
+﻿using System.Diagnostics;
+
+Console.Clear();
 string again = "a";
 // .ToLower() převede vstup na malá písmena, takže program bude pokračovat při zadávání "a" tak i "A"
 while(again.ToLower() == "a" )
@@ -8,7 +10,7 @@ while(again.ToLower() == "a" )
     Console.WriteLine("******************************************");
     Console.WriteLine("**** Generátor - max a min + obrazec *****");
     Console.WriteLine("******************************************");
-    Console.WriteLine("************** Tomáš Žižka ***************");
+    Console.WriteLine("************ Richard Banga ***************");
     Console.WriteLine("******************************************");
     Console.WriteLine("******************************************");
 
@@ -95,46 +97,90 @@ while(again.ToLower() == "a" )
     Console.WriteLine("==============================================");
     Console.WriteLine();
 
+    // nová část - převod maxima do binární soustavy
+
+    // Ošetření súeciálních případů (nula a záporná čísla)
+    if (max == 0)
+    {
+        Console.Write($"Binární zápis maxima ({max}): 0");
+    }
+    else if (max < 0)
+    {
+        Console.Write($"Maximum je záporné číslo - nebudeme převádět.");
+    }
+    else
+    {
+        //Pracovní proměnná, abychom si hodnotu původního maxia nepřepsali
+        int tempMax = max;
+
+        //pole pro uložení zbytků po celočíselném dělení (datový typ int má vždy 32 bitů, takže maximálně 32 zbytků)
+        int[] remainders = new int[32]; // Pole pro zbytky po dělení 2 (maximálně 32 bitů)
+        int count = 0; //počítadlo, kolik bitů (zbytků) jsme získali
+
+        //hlavní cyklus pro převod binární soustavy
+        while (tempMax > 0)
+        {
+            // Zbytek po dělení základem soustavy (v případě binární soustavy je to 2)
+            remainders[count] = tempMax % 2;
+
+            //celočíselné dělení 2(abychom se posubn´´nuli na další řád)
+            tempMax = tempMax / 2;
+
+            //zvýšení počtu nalezených zbytků
+            count++;
+        }
+
+        //výpis zbytků, ale v opačném pořadí(od posledního k prvnímu)
+        Console.Write($"Binární zápis maxima ({max}):");
+        for (int i = count - 1; i >= 0; i--)
+        {
+           
+            Console.Write(remainders[i]);
+        }
+        Console.WriteLine();
+
+    }
     if (max >= 3)
     {
         // Vnější cyklus řídí vykreslování jednotlivých řádků
-        for(int i = 0; i < max; i++) {
+        for (int i = 0; i < max; i++)
+        {
             // Budeme vykreslovat
             int spaces = 0;
             int stars = 0;
 
-            if(i < max / 2)
+            if (i < max / 2)
             {
                 spaces = i;
-                stars = max  - (2 * i);
+                stars = max - (2 * i);
             }
-            else 
+            else
             {
                 // TO-DO - samostatně
                 // určit mezery
                 // určit hvězdičky
                 // bude nutné u hvězdiček řešit zda je max liché nebo sudé
-                
+
             }
 
             // Vykreslení úvodních mezer
-            for(int sp = 0; sp < spaces; sp++)
+            for (int sp = 0; sp < spaces; sp++)
             {
                 Console.Write(" ");
             }
 
 
             // Vykreslení hvězdiček
-            for(int st = 0; st < stars; st++)
+            for (int st = 0; st < stars; st++)
             {
                 Console.Write("*");
             }
 
             Console.WriteLine();
 
-       
+
         }
-        
+
 
     }
     else
